@@ -17,7 +17,7 @@ def stage(target):
     for folder in ["api", "public"]:
         shutil.copytree(ROOT / folder, target / folder,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ["data/performance.sqlite", "src/web_metrics.py", "src/advisor.py", "src/__init__.py", "LICENSE"]:
+    for name in ["data/performance.sqlite", "src/web_metrics.py", "src/advisor.py", "src/freeform.py", "src/__init__.py", "LICENSE"]:
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)

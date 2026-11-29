@@ -265,7 +265,7 @@ def findings(reports):
 
 
 def dashboard(params,allow_question=False):
-    from src.advisor import answer
+    from src.freeform import respond
     section,start,end,dims,screen,question = parse(params)
     if question and (not allow_question or section!="assistant"):
         raise ValueError("Submit questions to the assistant using POST.")
@@ -276,13 +276,7 @@ def dashboard(params,allow_question=False):
                     grid=touch["grids"].get(screen,[[0]*10 for _ in range(10)]),elements=touch["elements"].get(screen,[]))
     elif section=="assistant":
         rows = findings(reports)
-        mode = "local"
-        if question:
-            keys = ("observation","interpretation","action","monitor")
-            label, selected = answer(question,[tuple(r[k] for k in keys) for r in rows])
-            mode = "gemini" if label.startswith("Gemini") else "local"
-            rows = [dict(zip(keys,record)) for record in selected]
-        data = dict(mode=mode,findings=rows)
+        data = respond(question,reports,rows) if question else dict(mode="local",findings=rows)
     else:
         data = reports[section]
     return dict(report=section,filters=metadata(),selection=dict(start=start,end=end,**dict(zip(DIMENSIONS,dims))),

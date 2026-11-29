@@ -182,7 +182,7 @@ function bindAssistant(){
  form.querySelector("button").disabled=true;box.textContent="Finding relevant observations…";
  try{const r=await fetch("/api/dashboard",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...S.filters,report:"assistant",question:q}),signal:ctl.signal});
  const body=await r.json();if(!r.ok)throw Error(body.error||"Could not answer this question.");
- if(gen===S.generation&&!ctl.signal.aborted)box.innerHTML='<h3>'+esc(body.data.mode==="gemini"?"Gemini evidence summary":"Local evidence summary")+'</h3>'+findingList(body.data.findings);}
+ if(gen===S.generation&&!ctl.signal.aborted)box.innerHTML='<h3>'+esc(body.data.mode==="gemini"?"Gemini answer":"Local evidence summary")+'</h3><p style="white-space:pre-line">'+esc(body.data.answer||'')+'</p>'+(body.data.findings.length?findingList(body.data.findings):'');}
  catch(err){if(err.name!=="AbortError")box.textContent=err.message;}
  finally{if(!ctl.signal.aborted)form.querySelector("button").disabled=false;}};
 }
