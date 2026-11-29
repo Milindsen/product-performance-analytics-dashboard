@@ -1,10 +1,24 @@
-# Product Performance Analytics Dashboard
+# Fieldnote · Product analytics
 
-A Streamlit application for exploring **simulated e-commerce journeys**. The landing page connects eight reports to one observation window and four segment selectors. The sidebar also provides the seven original business reports, with their original definitions and controls.
+[Open the live dashboard](https://fieldnote-product-analytics.vercel.app/)
 
-![Product performance overview](screenshots/performance-overview.png)
+Fieldnote is an interactive product analytics workspace for a **simulated commerce dataset**. Explore the ordered acquisition funnel, compare OTP and Truecaller, investigate cart losses, inspect retention and screen exits, and see which touchpoints were instrumented. All eight reports use the same active cohort filters. The reference archive presents the original full-period business reports.
 
-## Run locally
+![Fieldnote product overview](screenshots/fieldnote-overview-1440.png)
+
+## Run the web edition
+
+~~~sh
+python tools/serve_web.py
+~~~
+
+Open http://127.0.0.1:8502. The web edition uses the committed SQLite database, the Python standard library and browser-native charts. It runs independently of Streamlit. The assistant ranks calculated evidence locally by default.
+
+## Hosting and verification
+
+The public frontend and its read-only Python function run in the same Vercel project. To prepare source for deployment, run python tools/stage_web.py with an empty directory outside the checkout as its argument. Deploy that directory to Vercel using the Other framework preset. This copies the web source, synthetic database and MIT license, and omits account credentials and the Streamlit environment. The private GitHub repository and public site have independent visibility. See the [design brief](docs/DESIGN_BRIEF.md) and [verification results](docs/FIELDNOTE_QA.md).
+
+## Run the original Streamlit workspace locally
 
 Use Python 3.12. From the repository root on Windows:
 
@@ -38,3 +52,4 @@ For Gemini, set GEMINI_API_KEY in the environment that starts Streamlit. Optiona
 ## Attribution
 
 Derived from [sheikarzuman/product-analytics-dashboard](https://github.com/sheikarzuman/product-analytics-dashboard), commit 22cc816b4d29f18089d8d47ae5b62ce72732f438. The original code, input data, licence and Git history are included. Copyright (c) 2026 Siddhiq. See [LICENSE](LICENSE).
+

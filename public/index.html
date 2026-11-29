@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151d32"><meta name="description" content="Fieldnote product analytics. Explore acquisition, conversion and retention in a simulated commerce dataset.">
+  <title>Product overview · Fieldnote</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23172033'/%3E%3Cpath d='M8 9h17v3H11v4h11v3H11v5H8z' fill='%23ffb77f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>
+</head>
+<body>
+<a class="skip" href="#report">Skip to report</a>
+<div class="layout">
+<aside class="rail" id="rail">
+  <a class="brand" href="#overview" aria-label="Fieldnote overview"><span class="logomark" aria-hidden="true"><i></i><i></i><i></i></span>Fieldnote</a>
+  <p class="rail-label">Workspace</p><nav id="nav" aria-label="Reports"></nav>
+  <a class="archive-link" href="/reference.html">Report archive ↗</a><div class="rail-foot"><span class="dataset-dot"></span><div><b>Commerce dataset</b><small>Simulated event data</small></div></div>
+</aside>
+<div class="page">
+<header class="topbar"><button id="menu" class="mobile plain" aria-controls="rail" aria-expanded="false" aria-label="Toggle navigation">☰</button><span class="crumb">Workspace <b>/</b> <strong id="crumb"></strong></span><button class="button" id="filters-button" aria-controls="filters"><span class="ico" data-icon="filter"></span>Filters<span id="filter-count"></span></button></header>
+<main id="report" tabindex="-1"><div class="masthead"><div><h1 id="title">Product overview</h1><p id="intro"></p></div><div class="period" id="period"></div></div><div id="content" aria-live="polite" aria-busy="true"><p class="loading">Loading commerce data…</p></div></main>
+<footer><span>Fieldnote / Product analytics</span><span>Simulated dataset</span></footer>
+</div></div>
+<dialog id="filters"><form id="filter-form"><div class="dialog-head"><h2>Report filters</h2><button type="button" id="close-filters" class="plain" aria-label="Close filters">×</button></div><p class="hint">Apply the same observation window and cohort to every report.</p><div id="fields"></div><div class="dialog-actions"><button id="reset" type="button" class="button">Reset filters</button><button class="button primary">Apply filters</button></div></form></dialog>
+</body></html>
+
